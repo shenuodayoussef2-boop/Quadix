@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "d9a4bf8d-11f6-402d-86b5-955044b86e11",
+    "email": "ahmedalaa.bio6@gmail.com",
+    "name": "Ahmed Alaa",
+    "hash": "scrypt$16384$8$1$C3/tVykx4VrALc2i+XimVw==$3+teAFNbztHfM0u+0SCrm5XwB/PLIdUxXlGgelFmId8=",
+    "perms": {
+      "inquiries": true,
+      "projects": true,
+      "employees": false
+    },
+    "createdAt": "2026-12-29T19:28:15.231Z"
+  }
+]
