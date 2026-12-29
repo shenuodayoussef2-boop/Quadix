@@ -5,7 +5,7 @@
     "name": "Ahmed Alaa",
     "hash": "scrypt$16384$8$1$C3/tVykx4VrALc2i+XimVw==$3+teAFNbztHfM0u+0SCrm5XwB/PLIdUxXlGgelFmId8=",
     "perms": {
-      "inquiries": false,
+      "inquiries": true,
       "projects": true,
       "employees": false
     },
