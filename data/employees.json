@@ -12,22 +12,6 @@
     "createdAt": "2026-12-29T19:28:15.231Z"
   },
   {
-    "id": "d7dbc3ab-d593-45cd-8e97-1917e620cbcd",
-    "email": "alaawaleed712@gmail.com",
-    "name": "Alaa",
-    "hash": "scrypt$16384$8$1$wqH8Rr55fcCX1JV5Cj2K4w==$KCfARMkvnmXbQ3kONVGzwBaHPvVIHgMLhfqsTA+h8m4=",
-    "perms": {
-      "inquiries": true,
-      "projects": true,
-      "employees": true
-    },
-    "createdAt": "2026-12-29T22:26:58.647Z",
-    "reset": {
-      "token": "34ca899247105430c640313a33242bc16e82e95190a1c018",
-      "exp": 1798587606476
-    }
-  },
-  {
     "id": "822340f1-ce13-403b-92ca-158a399d8c01",
     "email": "shenuodayoussef2@gmail.com",
     "name": "Youssef",
