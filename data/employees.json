@@ -22,5 +22,17 @@
       "employees": true
     },
     "createdAt": "2026-12-29T22:37:04.095Z"
+  },
+  {
+    "id": "b2668dfe-ef89-408c-b7d4-d57368c4cb52",
+    "email": "alaawaleed712@gmail.com",
+    "name": "Alaa",
+    "hash": "scrypt$16384$8$1$cvH8L6o9jRWP1qu5bTCAQQ==$c2KxWO1cBYf4Vf5Jzg021qB24n7ANJ6ZPvUnyhpK1gg=",
+    "perms": {
+      "inquiries": true,
+      "projects": true,
+      "employees": false
+    },
+    "createdAt": "2026-12-29T22:40:57.578Z"
   }
 ]
