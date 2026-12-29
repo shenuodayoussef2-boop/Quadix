@@ -57,6 +57,15 @@ input:focus,textarea:focus{border-color:var(--purple)}
 .hidden{display:none}
 footer{border-top:1px solid var(--line);padding:22px 0;color:#85899e;font-size:13px}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+
+.pwrap{position:relative}
+.pwrap input{padding-right:86px}
+.pbtn{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:#a1a5b8;cursor:pointer;border-radius:8px;padding:0}
+.pbtn:hover{color:white;background:rgba(255,255,255,.08)}
+#ePassEye{right:46px}
+#ePassCopy{right:8px}
+.copyrow{display:flex;gap:8px;align-items:center}
+.copyrow input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -122,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:#85899e;font-size:1
         <input id="eEmail" type="email" required>
         <div class="grid2">
           <div><label for="eName">Name (optional)</label><input id="eName" type="text" maxlength="80"></div>
-          <div><label for="ePass">Password for this employee</label><input id="ePass" type="password" minlength="8" autocomplete="new-password"></div>
+          <div><label for="ePass">Password for this employee</label><div class="pwrap"><input id="ePass" type="password" minlength="8" autocomplete="new-password"><button class="pbtn" id="ePassEye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="pbtn" id="ePassCopy" type="button" aria-label="Copy password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>
         </div>
         <label>Permissions</label>
         <div class="perm"><input type="checkbox" id="permInquiries" checked><span>Inquiries</span></div>
@@ -132,6 +141,18 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:#85899e;font-size:1
         <div class="err" id="empError"></div>
         <div class="ok" id="empOk"></div>
       </form>
+      <div class="card hidden" id="empShare" style="margin-bottom:18px;border-color:#8b5cf655">
+        <div class="row" style="justify-content:space-between">
+          <strong>Employee added</strong>
+          <button class="btn ghost small" id="empShareClose" type="button">Close</button>
+        </div>
+        <div class="meta" style="margin:10px 0 16px">Send these to the employee now. The password is not stored and will not be shown again.</div>
+        <label>Email</label>
+        <div class="copyrow"><input id="empShareEmail" type="text" readonly><button class="btn ghost small" id="copyEmail" type="button">Copy</button></div>
+        <label>Password</label>
+        <div class="copyrow"><input id="empSharePass" type="text" readonly><button class="btn ghost small" id="copyPass" type="button">Copy</button></div>
+        <div class="ok" id="empShareOk"></div>
+      </div>
       <div class="card" id="empList"><div class="empty">Loading...</div></div>
     </div>
   </section>

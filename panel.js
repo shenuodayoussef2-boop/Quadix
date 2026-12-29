@@ -254,10 +254,65 @@
     try {
       var j = await api('quadix-employees', { method: 'POST', body: JSON.stringify({ action: 'add', employee: employee }) });
       $('empOk').textContent = j.mailed ? 'Employee added and the sign-in email is sent.' : 'Employee added, but the email did not go out.';
-      $('empForm').reset(); $('permInquiries').checked = true;
+      $('empForm').reset(); $('permInquiries').checked = true; setPassVisible(false);
+      showShare(employee.email, employee.password);
       loadEmployees();
     } catch (err) { $('empError').textContent = err.message; }
   });
+
+  // ---------- password helpers ----------
+  function setPassVisible(on) {
+    var f = $('ePass'), b = $('ePassEye');
+    if (!f || !b) return;
+    f.type = on ? 'text' : 'password';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+    b.style.color = on ? '#c7b9ff' : '';
+  }
+  function copyText(text, note) {
+    function done(ok) {
+      if (!note) return;
+      note.textContent = ok ? 'Copied.' : 'Press Ctrl+C to copy.';
+      note.style.color = ok ? '#8be9b1' : '#ff8b8b';
+      setTimeout(function () { if (note.textContent === 'Copied.') note.textContent = ''; }, 4000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    var t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(t);
+    done(ok);
+  }
+  var shareTimer = null;
+  function showShare(email, password) {
+    $('empShareEmail').value = email;
+    $('empSharePass').value = password;
+    $('empShareOk').textContent = '';
+    $('empShare').classList.remove('hidden');
+    $('empShare').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (shareTimer) clearTimeout(shareTimer);
+    shareTimer = setTimeout(hideShare, 120000);
+  }
+  function hideShare() {
+    $('empShare').classList.add('hidden');
+    $('empShareEmail').value = '';
+    $('empSharePass').value = '';
+    $('empShareOk').textContent = '';
+    if (shareTimer) { clearTimeout(shareTimer); shareTimer = null; }
+  }
+  if ($('ePassEye')) $('ePassEye').addEventListener('click', function () { setPassVisible($('ePass').type === 'password'); });
+  if ($('ePassCopy')) $('ePassCopy').addEventListener('click', function () {
+    if (!$('ePass').value) { $('empError').textContent = 'Type a password first'; return; }
+    copyText($('ePass').value, $('empError'));
+  });
+  if ($('empShareClose')) $('empShareClose').addEventListener('click', hideShare);
+  if ($('copyEmail')) $('copyEmail').addEventListener('click', function () { copyText($('empShareEmail').value, $('empShareOk')); });
+  if ($('copyPass')) $('copyPass').addEventListener('click', function () { copyText($('empSharePass').value, $('empShareOk')); });
 
   // ---------- boot ----------
   if (MODE === 'team' && new URLSearchParams(location.search).get('reset')) {
