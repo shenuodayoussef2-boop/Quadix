@@ -19,7 +19,7 @@
     "perms": {
       "inquiries": true,
       "projects": true,
-      "employees": true
+      "employees": false
     },
     "createdAt": "2026-12-29T22:26:58.647Z"
   }
