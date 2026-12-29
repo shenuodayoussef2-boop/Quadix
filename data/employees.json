@@ -9,6 +9,10 @@
       "projects": false,
       "employees": false
     },
-    "createdAt": "2026-12-29T18:07:36.619Z"
+    "createdAt": "2026-12-29T18:07:36.619Z",
+    "reset": {
+      "token": "99e7d7337e617c4cc1daa586bfb155ba575dc54e12560c97",
+      "exp": 1798571318397
+    }
   }
 ]
