@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Quadix Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a12;--panel:#111321;--muted:#a1a5b8;--text:#f6f7ff;--purple:#8b5cf6;--cyan:#55d6ff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,rgba(107,76,255,.15),transparent 40%);z-index:-1}
+.wrap{width:min(880px,calc(100% - 40px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:700 24px 'Space Grotesk';letter-spacing:-1.2px;color:white;text-decoration:none}
+.brand b{color:var(--cyan)}
+.back{font-size:13px;color:#c2c4d2;text-decoration:none}
+.back:hover{color:white}
+main{padding:60px 0 80px}
+h1{font:700 clamp(28px,4vw,38px) 'Space Grotesk';letter-spacing:-1.5px;margin:0 0 10px}
+p.lead{color:var(--muted);margin:0 0 30px;line-height:1.7}
+.card{background:linear-gradient(145deg,#15182a,#10121e);border:1px solid var(--line);border-radius:16px;padding:28px}
+label{display:block;font-size:13px;color:#c7c9d8;margin-bottom:8px}
+input[type=password]{width:100%;padding:15px 16px;border-radius:9px;border:1px solid var(--line);background:#0d0f1a;color:white;font:15px 'DM Sans';outline:none}
+input[type=password]:focus{border-color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:0;border-radius:9px;background:linear-gradient(110deg,var(--purple),#5865f2);color:white;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.12)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#c2c4d2;font-weight:500}
+.err{color:#ff8b8b;font-size:13px;margin-top:12px;min-height:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:13px}
+.msg{border-top:1px solid var(--line);padding:18px 0}
+.msg:first-of-type{border-top:0;padding-top:0}
+.msg h3{margin:0 0 4px;font:600 17px 'Space Grotesk'}
+.msg .sub{color:var(--cyan);font-size:13px;margin-bottom:8px}
+.msg .body{color:#d8dae6;line-height:1.7;white-space:pre-wrap;font-size:14px}
+.msg .when{color:#73788e;font-size:12px;margin-top:8px}
+.empty{color:var(--muted);font-size:14px}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#85899e;font-size:13px}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/">QUAD<span style="color:#8b5cf6">I</span><b>X</b></a><a class="back" href="/">Back to site</a></header>
+<main class="wrap">
+  <section id="loginView">
+    <h1>Studio admin</h1>
+    <p class="lead">Sign in to see inquiries sent from the contact form.</p>
+    <form class="card" id="loginForm" autocomplete="off">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <div class="row" style="margin-top:16px"><button class="btn" type="submit">Sign in</button></div>
+      <div class="err" id="loginError"></div>
+    </form>
+  </section>
+
+  <section id="panelView" class="hidden">
+    <div class="top">
+      <div>
+        <h1 style="font-size:28px;margin:0">Inquiries</h1>
+        <div class="meta" id="count"></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="refresh">Refresh</button>
+        <button class="btn ghost" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="card" id="list"><div class="empty">Loading...</div></div>
+  </section>
+</main>
+<footer><div class="wrap">Quadix Studio admin</div></footer>
+<script>
+const API='https://yovia-ai-one-cyan.vercel.app/api/health?company=';
+const loginView=document.getElementById('loginView'),panelView=document.getElementById('panelView');
+const loginForm=document.getElementById('loginForm'),loginError=document.getElementById('loginError');
+const list=document.getElementById('list'),count=document.getElementById('count');
+let token=sessionStorage.getItem('quadixAdminToken')||'';
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showLogin(){panelView.classList.add('hidden');loginView.classList.remove('hidden');}
+
+async function loadInquiries(){
+  list.innerHTML='<div class="empty">Loading...</div>';
+  try{
+    const r=await fetch(API+'quadix-inquiries',{headers:{Authorization:'Bearer '+token}});
+    if(r.status===401){token='';sessionStorage.removeItem('quadixAdminToken');showLogin();return;}
+    const j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.error||'load failed');
+    const msgs=j.messages||[];
+    count.textContent=msgs.length+(msgs.length===1?' inquiry':' inquiries');
+    list.innerHTML=msgs.length?msgs.map(m=>`<article class="msg"><h3>${esc(m.name)}</h3>
+      <div class="sub">${esc(m.email)}${m.company?' · '+esc(m.company):''}${m.subject?' · '+esc(m.subject):''}</div>
+      <div class="body">${esc(m.message)}</div>
+      <div class="when">${esc(new Date(m.at).toLocaleString('en-GB'))}</div></article>`).join(''):
+      '<div class="empty">No inquiries yet. Messages sent from the contact form will appear here.</div>';
+  }catch(e){
+    list.innerHTML='<div class="empty">Could not load inquiries. Try Refresh.</div>';
+  }
+}
+
+loginForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=loginForm.querySelector('button');
+  btn.disabled=true;btn.textContent='Signing in...';loginError.textContent='';
+  try{
+    const r=await fetch(API+'quadix-login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:document.getElementById('password').value})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'Wrong password');
+    token=j.token;sessionStorage.setItem('quadixAdminToken',token);
+    loginForm.reset();loginView.classList.add('hidden');panelView.classList.remove('hidden');
+    loadInquiries();
+  }catch(err){
+    loginError.textContent=err.message||'Sign-in failed';
+  }finally{
+    btn.disabled=false;btn.textContent='Sign in';
+  }
+});
+
+document.getElementById('refresh').addEventListener('click',loadInquiries);
+document.getElementById('signout').addEventListener('click',()=>{token='';sessionStorage.removeItem('quadixAdminToken');showLogin();});
+
+if(token){loginView.classList.add('hidden');panelView.classList.remove('hidden');loadInquiries();}else{showLogin();}
+</script>
+</body>
+</html>
