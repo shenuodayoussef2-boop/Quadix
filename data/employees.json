@@ -21,7 +21,11 @@
       "projects": true,
       "employees": true
     },
-    "createdAt": "2026-12-29T22:26:58.647Z"
+    "createdAt": "2026-12-29T22:26:58.647Z",
+    "reset": {
+      "token": "5017a77c0e584e303950fb9e7a6a01b7a34540ae62df3408",
+      "exp": 1798587604266
+    }
   },
   {
     "id": "822340f1-ce13-403b-92ca-158a399d8c01",
