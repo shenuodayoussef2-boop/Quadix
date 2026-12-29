@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Quadix Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a12;--panel:#111321;--muted:#a1a5b8;--text:#f6f7ff;--purple:#8b5cf6;--cyan:#55d6ff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,rgba(107,76,255,.15),transparent 40%);z-index:-1}
+.wrap{width:min(980px,calc(100% - 40px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:700 24px 'Space Grotesk';letter-spacing:-1.2px;color:white;text-decoration:none}
+.brand b{color:var(--cyan)}
+.back{font-size:13px;color:#c2c4d2;text-decoration:none}
+.back:hover{color:white}
+main{padding:48px 0 80px}
+h1{font:700 clamp(26px,4vw,34px) 'Space Grotesk';letter-spacing:-1.4px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 26px;line-height:1.7}
+.card{background:linear-gradient(145deg,#15182a,#10121e);border:1px solid var(--line);border-radius:16px;padding:26px}
+label{display:block;font-size:13px;color:#c7c9d8;margin:14px 0 7px}
+label:first-child{margin-top:0}
+input[type=text],input[type=email],input[type=password],input[type=url],textarea,select{width:100%;padding:13px 15px;border-radius:9px;border:1px solid var(--line);background:#0d0f1a;color:white;font:15px 'DM Sans';outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{border-color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:0;border-radius:9px;background:linear-gradient(110deg,var(--purple),#5865f2);color:white;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;font-family:'DM Sans'}
+.btn:hover{filter:brightness(1.12)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#c2c4d2;font-weight:500}
+.btn.small{padding:8px 13px;font-size:12.5px}
+.btn.danger{background:transparent;border:1px solid #ff8b8b55;color:#ff8b8b;font-weight:500}
+.err{color:#ff8b8b;font-size:13px;margin-top:10px;min-height:18px}
+.ok{color:#8be9b1;font-size:13px;margin-top:10px;min-height:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#c2c4d2;font:500 13px 'DM Sans';cursor:pointer}
+.tab.on{background:#8b5cf61a;border-color:#8b5cf666;color:#d9ccff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:13px}
+.chip{font-size:12px;padding:5px 10px;border-radius:999px;background:#8b5cf61a;border:1px solid #8b5cf655;color:#c7b9ff}
+.item{border-top:1px solid var(--line);padding:18px 0}
+.item:first-of-type{border-top:0;padding-top:0}
+.item h3{margin:0 0 4px;font:600 17px 'Space Grotesk'}
+.item .sub{color:var(--cyan);font-size:13px;margin-bottom:8px;word-break:break-word}
+.item .body{color:#d8dae6;line-height:1.7;white-space:pre-wrap;font-size:14px;word-break:break-word}
+.item .when{color:#73788e;font-size:12px;margin-top:8px}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#0d0f1a;border:1px solid var(--line)}
+.perm{display:flex;align-items:center;gap:9px;font-size:14px;color:#d8dae6;margin:8px 0}
+.perm input{width:16px;height:16px;accent-color:#8b5cf6}
+.empty{color:var(--muted);font-size:14px}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#85899e;font-size:13px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/">QUAD<span style="color:#8b5cf6">I</span><b>X</b></a><a class="back" href="/">Back to site</a></header>
+<main class="wrap">
+  <section id="loginView">
+    <h1>Team sign in</h1>
+    <p class="lead">Sign in with the email and password your studio admin gave you.</p>
+    <form class="card" id="loginForm" autocomplete="off">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <div class="row" style="margin-top:16px">
+        <button class="btn" type="submit" id="loginBtn">Sign in</button>
+        <button class="btn ghost small" id="forgotBtn" type="button">Forgot password</button>
+      </div>
+      <div class="err" id="loginError"></div>
+    </form>
+  </section>
+
+  <section id="resetView" class="hidden">
+    <h1>Set a new password</h1>
+    <p class="lead">Choose a password for your Quadix panel account.</p>
+    <form class="card" id="resetForm" autocomplete="off">
+      <label for="newPassword">New password</label>
+      <input id="newPassword" type="password" required minlength="8" autocomplete="new-password">
+      <label for="newPassword2">Repeat it</label>
+      <input id="newPassword2" type="password" required minlength="8" autocomplete="new-password">
+      <div class="row" style="margin-top:16px"><button class="btn" type="submit">Save password</button></div>
+      <div class="err" id="resetError"></div>
+      <div class="ok" id="resetOk"></div>
+    </form>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="top">
+      <div>
+        <h1 style="font-size:28px;margin:0" id="appTitle">Inquiries</h1>
+        <div class="meta" id="appWho"></div>
+      </div>
+      <div class="row">
+        <span class="chip" id="roleChip">admin</span>
+        <button class="btn ghost" id="signout" type="button">Sign out</button>
+      </div>
+    </div>
+    <div class="tabs" id="nav"></div>
+
+    <div id="secInquiries" class="hidden">
+      <div class="row" style="margin-bottom:14px"><button class="btn ghost small" id="refreshInq" type="button">Refresh</button><span class="meta" id="inqCount"></span></div>
+      <div class="card" id="inqList"><div class="empty">Loading...</div></div>
+    </div>
+
+    <div id="secProjects" class="hidden">
+      <form class="card" id="projectForm" style="margin-bottom:18px">
+        <label for="pName">Project name</label>
+        <input id="pName" type="text" required maxlength="120">
+        <label for="pDesc">Description</label>
+        <textarea id="pDesc" maxlength="800"></textarea>
+        <div class="grid2">
+          <div>
+            <label for="pDomain">دومين الموقع</label>
+            <input id="pDomain" type="text" placeholder="example.com" dir="ltr">
+          </div>
+          <div>
+            <label for="pImage">Logo or image URL</label>
+            <input id="pImage" type="url" placeholder="https://...">
+          </div>
+        </div>
+        <label for="pFile">Or upload an image</label>
+        <input id="pFile" type="file" accept="image/*">
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit" id="projectBtn">Add project</button><button class="btn ghost small hidden" id="projectCancel" type="button">Cancel edit</button></div>
+        <div class="err" id="projectError"></div>
+        <div class="ok" id="projectOk"></div>
+      </form>
+      <div class="card" id="projList"><div class="empty">Loading...</div></div>
+    </div>
+
+    <div id="secEmployees" class="hidden">
+      <form class="card" id="empForm" style="margin-bottom:18px">
+        <label for="eEmail">Employee email</label>
+        <input id="eEmail" type="email" required>
+        <div class="grid2">
+          <div><label for="eName">Name (optional)</label><input id="eName" type="text" maxlength="80"></div>
+          <div><label for="ePass">Password for this employee</label><input id="ePass" type="password" minlength="8" autocomplete="new-password"></div>
+        </div>
+        <label>Permissions</label>
+        <div class="perm"><input type="checkbox" id="permInquiries" checked><span>Inquiries</span></div>
+        <div class="perm"><input type="checkbox" id="permProjects"><span>Projects</span></div>
+        <div class="perm"><input type="checkbox" id="permEmployees"><span>Employees</span></div>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit">Add employee</button></div>
+        <div class="err" id="empError"></div>
+        <div class="ok" id="empOk"></div>
+      </form>
+      <div class="card" id="empList"><div class="empty">Loading...</div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Quadix Studio team</div></footer>
+<script>window.PANEL_MODE='team';</script>
+<script src="/panel.js"></script>
+</body>
+</html>
