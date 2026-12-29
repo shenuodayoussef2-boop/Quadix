@@ -22,5 +22,17 @@
       "employees": false
     },
     "createdAt": "2026-12-29T22:26:58.647Z"
+  },
+  {
+    "id": "1770b987-fe3a-43d6-8c25-d8072538aedb",
+    "email": "shenuodayoussef2@gmail.com",
+    "name": "Youssef",
+    "hash": "scrypt$16384$8$1$ovBaqtqXmFnv7E4AkILSlA==$vUF0EXqgzXrCXBfrkenrqOWwf4hGwPh03IY10wzIWx0=",
+    "perms": {
+      "inquiries": true,
+      "projects": true,
+      "employees": true
+    },
+    "createdAt": "2026-12-29T22:32:22.535Z"
   }
 ]
