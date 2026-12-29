@@ -10,6 +10,9 @@
       "employees": false
     },
     "createdAt": "2026-12-29T18:07:36.619Z",
-    "reset": null
+    "reset": {
+      "token": "5f5eb4d39e2987e0556a280783071183e50ac09746b9ded8",
+      "exp": 1798571345677
+    }
   }
 ]
