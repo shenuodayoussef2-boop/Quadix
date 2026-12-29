@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "cd6859c3-735a-4495-ab19-fdcceac620e6",
+    "email": "yoviaaicompany3+team@gmail.com",
+    "name": "Team Test",
+    "hash": "scrypt$16384$8$1$+De3Bx/PCRwYHE9Y505cVA==$cSE8SXtb/w4mKzmztu3ehqiTZvBTngofinyvW8csBDA=",
+    "perms": {
+      "inquiries": true,
+      "projects": false,
+      "employees": false
+    },
+    "createdAt": "2026-12-29T19:21:56.889Z"
+  }
+]
